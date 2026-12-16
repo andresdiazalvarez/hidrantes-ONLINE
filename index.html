@@ -1,0 +1,400 @@
+﻿<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#89f2db" />
+    <title>Hidrantes Online</title><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="hydrant-180.png">
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="icon.svg" alt="" />
+        <span>Hidrantes Online</span>
+      </div>
+    </header>
+
+    <main><div id="projectBar" hidden><strong id="projectTitle"></strong> <button id="myProjects" class="back">Mis proyectos</button></div>
+      <section id="typeView" class="hero">
+        <p class="kicker">CONTROL DE HIDRANTES</p>
+        <h1>Equipos</h1>
+        
+        <div class="typeGrid">
+          <button id="selectHidranteBtn" class="typeChoice">
+            <span>H</span>
+            <strong>Hidrante</strong>
+          </button>
+          <button id="selectColumnaSecaBtn" class="typeChoice">
+            <span>CS</span>
+            <strong>Columna seca</strong>
+          </button>
+        </div>
+    <div hidden class="transfers">
+      <button id="push" class="primary">Enviar a Hidrantes Online</button>
+      <button id="pull" class="secondary">Traer de Hidrantes Online</button>
+    </div>
+      </section>
+
+      <section id="homeView" class="hero hidden">
+        <button id="changeTypeBtn" class="back" type="button">← Cambiar equipo</button>
+        <p class="kicker">CONTROL DE HIDRANTES</p>
+        <h1 id="currentTypeTitle">Hidrante</h1>
+        <p id="currentTypeSubtitle" class="subtitle">Listado, fotos, importación y correctivos.</p>
+
+        <div class="card">
+          <p id="unlinked" class="importStatus"></p>
+          <button id="clearRecordsBtn" class="danger dangerTop">Eliminar registros de este tipo</button>
+
+          <div class="stats">
+            <div><strong id="totalCount">0</strong><span>Total</span></div>
+            <div><strong id="seenCount">0</strong><span>Vistos</span></div>
+            <div><strong id="pendingCount">0</strong><span>Pendientes</span></div>
+          </div>
+
+          <button id="openListBtn" class="primary">▦ Ver registros en tabla</button>
+          <button id="importExcelBtn" class="secondary">Importar Excel</button>
+          <input id="importExcelInput" class="hidden" type="file" accept=".xlsx" />
+          <p id="importStatus" class="importStatus"></p>
+          <button id="newRecordBtn" class="secondary">Meter dato nuevo</button>
+          <button id="downloadExcelBtn" class="secondary">Descargar Excel</button>
+          <button id="openCorrectivosBtn" class="secondary grayButton">Correctivos</button>
+          <button id="openChecklistBtn" class="secondary grayButton hidden">Checklist</button>
+        </div>
+      </section>
+
+      <section id="listView" class="hidden">
+        <button class="back" data-back="home">← Volver</button>
+        <p class="kicker">REGISTROS</p>
+        <h2>Listado</h2>
+
+        <div class="compactFilters">
+          <label>Edificio<input id="filterEdificio" type="search" placeholder="Filtrar edificio" /></label>
+          <label>Número<input id="filterNumero" type="search" placeholder="Equipo o armario" /></label>
+          <label>Tipo / otros<input id="filterSerie" type="search" placeholder="Filtrar tipo u otros datos" /></label>
+          <label>Ordenar
+            <select id="sortOrder">
+              <option value="none">Sin ordenar</option>
+              <option value="edificio">Edificio</option>
+              <option value="numero">Número SYCo</option>
+            </select>
+          </label>
+          <label>Estado
+            <select id="seenFilter">
+              <option value="all">Todos</option>
+              <option value="pending">Pendientes</option>
+              <option value="seen">Vistos</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="listActions">
+          <button id="newRecordFromListBtn" class="secondary">Meter dato nuevo</button>
+          <button id="downloadExcelFromTableBtn" class="secondary">⇩ Descargar filtrados en Excel</button>
+        </div>
+
+        <div class="tableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Edificio</th>
+                <th>Tipo</th>
+                <th>Número</th>
+                <th>Ubicación</th>
+                <th>Otro 1</th>
+                <th>Otro 2</th>
+                <th>Otro 3</th>
+                <th>Observaciones</th>
+                <th>Defectos</th>
+                <th>Foto 1</th>
+                <th>Foto 2</th>
+                <th>Visto</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="recordsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="correctivosView" class="hidden">
+        <button class="back" data-back="home">← Volver</button>
+        <p class="kicker">INFORMES</p>
+        <h2>Correctivos</h2>
+        <p class="subtitle">Análisis de registros con defectos y generación del listado en Word.</p>
+
+        <div class="stats reportStats">
+          <div><strong id="correctivosCount">0</strong><span>Correctivos</span></div>
+          <div><strong id="correctivosGroupsCount">0</strong><span>Grupos</span></div>
+          <div><strong id="correctivosClientsCount">0</strong><span>Clientes</span></div>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Correctivos</h3>
+            <p id="correctivosSummary">No hay defectos registrados.</p>
+          </div>
+          <button id="downloadCorrectivosWordBtn" class="primary">Sacar Word</button>
+        </div>
+
+        <div id="correctivosPreview" class="reportPreview"></div>
+      </section>
+
+      <section id="checklistView" class="hidden">
+        <button class="back" data-back="home">← Volver</button>
+        <p class="kicker">INFORMES</p>
+        <h2>Checklist</h2>
+        <p class="subtitle">Rellena la plantilla de extintores con los datos guardados en la app.</p>
+
+        <div class="stats reportStats">
+          <div><strong id="checklistCount">0</strong><span>Registros</span></div>
+          <div><strong id="checklistPagesCount">0</strong><span>Hojas</span></div>
+          <div><strong id="checklistClientsCount">0</strong><span>Clientes</span></div>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Checklist</h3>
+            <p id="checklistSummary">No hay registros para rellenar.</p>
+          </div>
+          <button id="downloadChecklistBtn" class="primary">Sacar checklist</button>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Retimbrados pendientes</h3>
+            <p>Calcula los extintores pendientes de retimbrar.</p>
+          </div>
+          <button id="openRetimbradosBtn" class="primary">Ver retimbrados pendientes</button>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Extintores caducados</h3>
+            <p>Calcula los extintores con fecha de servicio caducada.</p>
+          </div>
+          <button id="openCaducadosBtn" class="primary">Ver extintores caducados</button>
+        </div>
+
+        <div class="instructionBox">
+          <h3>Instrucciones de relleno</h3>
+          <p><strong>Cliente:</strong> cliente. edificio</p>
+          <p><strong>Núm:</strong> Número SYCo</p>
+          <p><strong>Eficacía:</strong> no se rellena</p>
+          <p><strong>Op. Realiza:</strong> Revisión, o Revisión y recarga cuando en observaciones se indique recarga o retimbrado.</p>
+          <p><strong>Cadu 20 A:</strong> año de fabricación + 20.</p>
+          <p><strong>Observaciones:</strong> en cada fila se ponen los correctivos señalados, por ejemplo: Sin señal. / Señal caducada. Si no hay correctivos queda en blanco.</p>
+        </div>
+      </section>
+
+      <section id="retimbradosView" class="hidden">
+        <button class="back" data-back="checklist">← Volver</button>
+        <p class="kicker">INFORMES</p>
+        <h2>Retimbrados pendientes</h2>
+        <p class="subtitle" id="retimbradosSummary">Calcula los extintores pendientes de retimbrar.</p>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Listado Word</h3>
+            <p>Fabricación igual o inferior a 2021 y retimbrado entre 2008 y 2021.</p>
+          </div>
+          <button id="downloadRetimbradosWordBtn" class="primary">Descargar listado</button>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Resumen económico</h3>
+            <p>Agrupa por modelo y deja casillas para precio, importe, total, IVA y total con IVA.</p>
+          </div>
+          <button id="downloadRetimbradosEconomicoWordBtn" class="primary">Descargar resumen económico Excel</button>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Extintores caducados</h3>
+            <p>Abre el listado de extintores caducados.</p>
+          </div>
+          <button id="openCaducadosFromRetimbradosBtn" class="primary">Ver extintores caducados</button>
+        </div>
+      </section>
+
+      <section id="caducadosView" class="hidden">
+        <button class="back" data-back="checklist">← Volver</button>
+        <p class="kicker">INFORMES</p>
+        <h2>Extintores caducados</h2>
+        <p class="subtitle" id="caducadosSummary">Calcula los extintores caducados.</p>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Listado Word</h3>
+            <p>Extintores cuya fecha de fabricación más 20 años ya está caducada.</p>
+          </div>
+          <button id="downloadCaducadosWordBtn" class="primary">Descargar listado</button>
+        </div>
+
+        <div class="reportRecord">
+          <div>
+            <h3>Resumen económico</h3>
+            <p>Agrupa por modelo y deja casillas para precio, importe, total, IVA y total con IVA.</p>
+          </div>
+          <button id="downloadCaducadosEconomicoWordBtn" class="primary">Descargar resumen económico Excel</button>
+        </div>
+      </section>
+
+      <section id="formView" class="hidden">
+        <div class="formTopLine">
+          <button class="back" data-back="list">← Volver</button>
+          <div class="lastNumberBox">
+            <span>Último número</span>
+            <strong id="lastNumberUsed">-</strong>
+          </div>
+        </div>
+        <p class="kicker" id="formKicker">REGISTRO</p>
+        <h2 id="formTitle">Editar equipo</h2>
+
+        <form id="recordForm" class="card formCard">
+          <input type="hidden" id="recordId" />
+
+          <div class="voiceBlock">
+            <div>
+              <h3>Entrada por voz</h3>
+              <p id="voiceStatus">Pulsa iniciar y dicta número, tipo, ubicación y observaciones.</p>
+            </div>
+            <div class="voiceActions">
+              <button type="button" id="voiceStartBtn" class="secondary">Iniciar voz</button>
+              <button type="button" id="voiceStopBtn" class="secondary" disabled>Parar voz</button>
+            </div>
+          </div>
+
+          <label>Cliente<input id="cliente" /></label>
+          <label>Edificio<input id="edificio" /></label>
+          <label>Número
+            <div class="fieldWithButton">
+              <input id="cantidad" />
+              <button type="button" id="voiceSycoBtn" class="iconTextButton">Dictar</button>
+            </div>
+            <span id="voiceSycoStatus" class="fieldHint"></span>
+          </label>
+          <label>Ubicación<textarea id="ubicacion" rows="2"></textarea></label>
+          <input type="hidden" id="modelo" />
+          <label>Otro 1
+            <div class="fieldWithButton">
+              <input id="numeroSerie" />
+              <button type="button" id="voiceSerieBtn" class="iconTextButton">Dictar</button>
+            </div>
+            <span id="voiceSerieStatus" class="fieldHint"></span>
+          </label>
+          <label>Otro 2<input id="fechaFabricacion" /></label>
+          <label>Otro 3<input id="fechaProximoRetimbrado" /></label>
+          <label>Observaciones<textarea id="observaciones" rows="3"></textarea></label>
+          <input id="senal" type="hidden" />
+
+          <div class="defectsBlock">
+            <h3>Defectos encontrados</h3>
+            <div id="defectsList" class="checks"></div>
+          </div>
+
+          <div class="photosBlock">
+            <h3>Fotografías</h3>
+            <div class="photoGrid">
+              <div class="photoSlot">
+                <strong>Foto 1</strong>
+                <label class="photoBox" id="photoBox1">
+                  <input id="photoInput1" type="file" accept="image/*" capture="environment" />
+                  <span>+ Hacer foto</span>
+                  <img id="photoPreview1" alt="Foto 1" class="hidden" />
+                </label>
+                <button type="button" id="deletePhoto1" class="photoDelete">Eliminar foto</button>
+              </div>
+              <div class="photoSlot">
+                <strong>Foto 2</strong>
+                <label class="photoBox" id="photoBox2">
+                  <input id="photoInput2" type="file" accept="image/*" capture="environment" />
+                  <span>+ Hacer foto</span>
+                  <img id="photoPreview2" alt="Foto 2" class="hidden" />
+                </label>
+                <button type="button" id="deletePhoto2" class="photoDelete">Eliminar foto</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="morePhotos"></div><div id="annex">
+            <label class="seenLine"><input id="hasCabinet" type="checkbox">Tiene armario</label>
+            <div id="cabinetFields" class="hidden">
+              <h3>Armario del hidrante</h3>
+              <label id="linkLabel">Vincular armario anterior<select id="linkCabinet"></select></label>
+              <label>Número de armario<input id="cabinetNumber" type="text" placeholder="Ej. A-023" /></label>
+              <div id="cabinetChecks" class="checks"></div>
+              <label>Observaciones del armario<textarea id="cabinetNotes" rows="3"></textarea></label>
+          <div class="photosBlock">
+            <h3>Fotos del armario</h3>
+            <div class="photoGrid">
+              <div class="photoSlot">
+                <strong>Foto 1</strong>
+                <label class="photoBox" id="photoBox3">
+                  <input id="photoInput3" type="file" accept="image/*" capture="environment" />
+                  <span>+ Hacer foto</span>
+                  <img id="photoPreview3" alt="Foto 1" class="hidden" />
+                </label>
+                <button type="button" id="deletePhoto3" class="photoDelete">Eliminar foto</button>
+              </div>
+              <div class="photoSlot">
+                <strong>Foto 2</strong>
+                <label class="photoBox" id="photoBox4">
+                  <input id="photoInput4" type="file" accept="image/*" capture="environment" />
+                  <span>+ Hacer foto</span>
+                  <img id="photoPreview4" alt="Foto 2" class="hidden" />
+                </label>
+                <button type="button" id="deletePhoto4" class="photoDelete">Eliminar foto</button>
+              </div>
+            </div>
+          </div>
+
+            </div>
+          </div>
+          <label class="seenLine">
+            <input id="visto" type="checkbox" />
+            <span>Marcar como visto</span>
+          </label>
+
+          <div class="actions">
+            <button type="button" id="viewTableFromFormBtn" class="secondary">▦ Ver registros en tabla</button>
+            <button type="submit" class="primary">Guardar</button>
+            <button type="button" id="deleteBtn" class="danger">Eliminar</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+<dialog id="cloud" aria-labelledby="heading">
+    <section>
+    <h3 id="heading"></h3>
+    <form id="login">
+      <label>Correo electrónico<input type="email" required autocomplete="username" id="email"></label>
+      <label>Contraseña<input type="password" required autocomplete="current-password" id="password"></label>
+      <button class="primary">Iniciar sesión</button>
+    </form>
+    <div id="manager" hidden>
+      <label>Proyecto<select id="projects"></select></label>
+      <label id="newName">Nombre del proyecto<input id="projectName" maxlength="120"></label>
+      <label id="strategy">Fichas existentes<select id="policy"><option value="fill">Rellenar solo campos vacíos</option><option value="update">Aplicar correcciones del ordenador</option></select></label>
+      <button id="go" class="primary">Abrir</button>
+      <div id="manage"><button id="projectExcel" class="secondary">Excel con fotos</button>
+      <button id="rename" class="secondary">Renombrar</button>
+      <button id="removeProject" class="danger">Eliminar proyecto</button></div>
+      <button id="reloadProjects" class="secondary">Actualizar lista</button>
+      <button id="logout" class="secondary">Cerrar sesión</button>
+    </div>
+    <button id="quit" class="secondary">Volver</button>
+    </section>
+    <p role="status" id="status"></p>
+    </dialog>
+    <script src="config.js"></script>
+    <script src="exceljs.min.js"></script>
+    <script src="seed-data.js"></script>
+    <script src="app.js"></script>
+  <script src="sync.js"></script></body>
+</html>
+
